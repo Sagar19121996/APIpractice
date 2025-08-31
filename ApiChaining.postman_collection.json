@@ -1,0 +1,276 @@
+{
+	"info": {
+		"_postman_id": "eb82fddb-eb0b-4804-98aa-208388a86d15",
+		"name": "ApiChaining",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43259618"
+	},
+	"item": [
+		{
+			"name": "gorestapicreatenewuserdata",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const randomdata=Math.random().toString(36).substring(2);\r",
+							"const email=randomdata+\"@gmail.com\";\r",
+							"\r",
+							"pm.collectionVariables.set(\"username\",randomdata);\r",
+							"pm.collectionVariables.set(\"useremail\",email);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const Jsondata=pm.response.json();\r",
+							"const useridvalue=Jsondata.id;\r",
+							"pm.collectionVariables.set(\"userid\",useridvalue);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"name\":\"{{username}}\",\r\n\"email\":\"{{useremail}}\",\r\n\"gender\":\"male\",\r\n\"status\":\"active\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "gorestapigetnewlycreateduserdata",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const Jsondata=pm.response.json();\r",
+							"\r",
+							"pm.test(\"validating response fields value\",()=>\r",
+							"{\r",
+							"    pm.expect(Jsondata.id).to.eql(pm.collectionVariables.get(\"userid\"));\r",
+							"    pm.expect(Jsondata.name).to.eql(pm.collectionVariables.get(\"username\"));\r",
+							"    pm.expect(Jsondata.email).to.eql(pm.collectionVariables.get(\"useremail\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/{{userid}}",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						"{{userid}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "gorestapiupdateexistingrecord",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"const randomdata=Math.random().toString(36).substring(2);\r",
+							"const email=randomdata+\"@gmail.com\";\r",
+							"pm.collectionVariables.set(\"username\",randomdata);\r",
+							"pm.collectionVariables.set(\"useremail\",email);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const Jsondata=pm.response.json();\r",
+							"pm.test(\"validating response fields value\",()=>\r",
+							"{\r",
+							"    pm.expect(Jsondata.id).to.eql(pm.collectionVariables.get(\"userid\"));\r",
+							"    pm.expect(Jsondata.name).to.eql(pm.collectionVariables.get(\"username\"));\r",
+							"    pm.expect(Jsondata.email).to.eql(pm.collectionVariables.get(\"useremail\"));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\"name\":\"{{username}}\",\r\n\"email\":\"{{useremail}}\",\r\n\"gender\":\"female\",\r\n\"status\":\"inactive\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/{{userid}}",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						"{{userid}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "gorestapideleteupdateddata",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.unset(\"username\");\r",
+							"pm.collectionVariables.unset(\"useremail\");\r",
+							"pm.collectionVariables.unset(\"userid\");\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "https://gorest.co.in/public/v2/users/{{userid}}",
+					"protocol": "https",
+					"host": [
+						"gorest",
+						"co",
+						"in"
+					],
+					"path": [
+						"public",
+						"v2",
+						"users",
+						"{{userid}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "6810f6175c679c0120c34d185d53755efd4657078d30e19bb1c64b6332824405",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "abc123",
+			"value": ""
+		},
+		{
+			"key": "username",
+			"value": ""
+		},
+		{
+			"key": "useremail",
+			"value": ""
+		},
+		{
+			"key": "userid",
+			"value": ""
+		}
+	]
+}
